@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clay × Retool — Hi Sarah</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080b14;
+      --bg2: #0d1120;
+      --white: #e2e8f0;
+      --teal: #00e5c3;
+      --teal-glow: rgba(0,229,195,0.25);
+      --muted: #64748b;
+      --surface: rgba(255,255,255,0.04);
+      --surface-border: rgba(255,255,255,0.08);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(8,11,20,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--teal); }
+
+    .nav-cta {
+      background: var(--teal);
+      color: #080b14;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 120px 48px 100px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,229,195,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(99,102,241,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(0,229,195,0.08);
+      border: 1px solid rgba(0,229,195,0.2);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 36px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      max-width: 820px;
+      margin: 0 auto 24px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--teal) 0%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 48px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #080b14;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 36px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 0 32px var(--teal-glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px var(--teal-glow);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 16px;
+      padding: 16px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--surface-border), transparent);
+      margin: 0 48px;
+    }
+
+    /* ── SOCIAL PROOF STRIP ── */
+    .proof-strip {
+      padding: 36px 48px;
+      text-align: center;
+    }
+    .proof-strip p {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .proof-logos {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .proof-logo {
+      font-size: 17px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: -0.3px;
+      transition: color 0.2s;
+    }
+    .proof-logo:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 96px 48px; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      max-width: 620px;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.65;
+      margin-bottom: 56px;
+    }
+
+    /* ── PAIN POINTS ── */
+    .pain { background: var(--bg2); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(0,229,195,0.3);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── HOW CLAY HELPS ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      border-color: rgba(0,229,195,0.4);
+      transform: translateY(-3px);
+    }
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+    }
+
+    .feature-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.4px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── STATS ── */
+    .stats { background: var(--bg2); }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2px;
+      background: var(--surface-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 56px;
+    }
+
+    .stat-cell {
+      background: var(--bg2);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -3px;
+      background: linear-gradient(135deg, var(--teal), #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .quote-block {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+    }
+
+    .quote-block blockquote {
+      font-size: 19px;
+      font-style: italic;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .quote-attribution {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(0,229,195,0.08) 0%, rgba(99,102,241,0.06) 100%);
+      border-top: 1px solid var(--surface-border);
+      border-bottom: 1px solid var(--surface-border);
+      text-align: center;
+      padding: 100px 48px;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .cta-banner p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 44px;
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--surface-border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .logo { font-size: 18px; }
+
+    footer p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      nav { padding: 16px 24px; }
+      .hero, section { padding-left: 24px; padding-right: 24px; }
+      .proof-strip { padding: 28px 24px; }
+      .divider { margin: 0 24px; }
+      footer { padding: 24px; }
+      .stat-number { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">clay<span>.</span></a>
+    <a class="nav-cta" href="#">Book a Demo</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">✦ A note for Retool's RevOps team</div>
+    <h1>
+      Sarah, <span class="highlight">Retool</span> deserves<br/>
+      a GTM engine that actually works.
+    </h1>
+    <p class="hero-sub">
+      Your team moves fast. Your data shouldn't slow you down.
+      Clay gives Retool's revenue operations the enrichment coverage,
+      automation, and insights to scale outbound without scaling headcount.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#">📅 Book a Demo →</a>
+      <a class="btn-secondary" href="https://clay.com" target="_blank">See How Clay Works</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SOCIAL PROOF STRIP -->
+  <div class="proof-strip">
+    <p>Trusted by 5,000+ GTM teams including</p>
+    <div class="proof-logos">
+      <span class="proof-logo">OpenAI</span>
+      <span class="proof-logo">Anthropic</span>
+      <span class="proof-logo">Ramp</span>
+      <span class="proof-logo">Rippling</span>
+      <span class="proof-logo">Notion</span>
+      <span class="proof-logo">Canva</span>
+      <span class="proof-logo">Intercom</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PAIN POINTS -->
+  <section class="pain">
+    <div style="max-width:1100px; margin:0 auto;">
+      <p class="section-label">The problem</p>
+      <h2 class="section-title">RevOps teams at companies like Retool know this pain.</h2>
+      <p class="section-sub">You're the person who's supposed to make the GTM machine run — but the data is working against you.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🗃️</div>
+          <h3>Your CRM is full of stale data</h3>
+          <p>Contacts go cold. Job titles change. Companies pivot. By the time your SDRs reach out, half the data in Salesforce is outdated — and nobody trusts it.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🕳️</div>
+          <h3>Enrichment coverage tops out at 60%</h3>
+          <p>Your single-provider enrichment tool misses nearly half the records you care about. You're paying for data and still flying blind on your most important accounts.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏱️</div>
+          <h3>SDRs are researchers, not sellers</h3>
+          <p>Your reps spend hours copying data between tabs, manually researching prospects, and building personalization that should be automated. That's pipeline that never gets worked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW CLAY HELPS -->
+  <section>
+    <div style="max-width:1100px; margin:0 auto;">
+      <p class="section-label">How Clay helps</p>
+      <h2 class="section-title">One platform to run Retool's entire GTM data layer.</h2>
+      <p class="section-sub">Clay connects 150+ data providers and AI agents so your team can enrich, research, and act — without adding headcount or tools.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <p class="feature-number">01 — Enrichment</p>
+          <h3>Waterfall through 150+ providers</h3>
+          <p>Instead of one provider hitting dead ends, Clay cascades through 150+ sources until it finds the data you need. Retool's ops team typically sees <strong style="color:var(--teal)">2–3× enrichment coverage</strong> versus single-provider tools like ZoomInfo or Apollo.</p>
+        </div>
+        <div class="feature-card">
+          <p class="feature-number">02 — AI Research</p>
+          <h3>Claygent does the research for you</h3>
+          <p>Our AI agents scrape websites, analyze LinkedIn profiles, summarize recent news, and output structured data your team can act on. What took your SDRs 20 minutes per prospect now happens in seconds — at scale.</p>
+        </div>
+        <div class="feature-card">
+          <p class="feature-number">03 — Stack Consolidation</p>
+          <h3>Replace 5 tools with one</h3>
+          <p>Stop paying for separate subscriptions to data providers, enrichment tools, and automation platforms. Clay consolidates your GTM stack so your RevOps budget goes further — and your tech stack stops being a maintenance burden.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-inner">
+      <p class="section-label">Results</p>
+      <h2 class="section-title">What RevOps teams see after switching to Clay.</h2>
+      <p class="section-sub" style="margin-bottom:40px;">Real numbers from real teams like Retool's.</p>
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <div class="stat-number">3×</div>
+          <div class="stat-label">enrichment coverage vs.<br/>single-provider tools</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number">80%</div>
+          <div class="stat-label">reduction in manual<br/>research time</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">data providers in<br/>one platform</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number">4.9★</div>
+          <div class="stat-label">rating on G2 from<br/>5,000+ customers</div>
+        </div>
+      </div>
+      <div class="quote-block">
+        <blockquote>"We consolidated four data tools into Clay and tripled our enrichment rates. Our SDRs now spend their time selling, not researching."</blockquote>
+        <div class="quote-attribution">— VP Revenue Operations, Series B SaaS company</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Ready to give <span style="background:linear-gradient(135deg,var(--teal),#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Retool's RevOps</span><br/>the data edge it deserves?</h2>
+    <p>Let's show you exactly how Clay maps to Retool's GTM stack in a 30-minute demo built around your workflows.</p>
+    <a class="btn-primary" href="#" style="font-size:17px; padding:18px 44px;">📅 Book a Demo with Us →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a class="logo" href="https://clay.com" target="_blank">clay<span>.</span></a>
+    <p>Made for Sarah Mitchell &amp; the Retool team — with ♡ from Clay</p>
+    <p>© 2025 Clay. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

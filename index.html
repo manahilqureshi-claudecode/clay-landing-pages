@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clay — Personalized Landing Pages</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #080b14;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #00e5c3;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+  
+    .card.disabled {
+      opacity: 0.4;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .card-company {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-name {
+      font-size: 0.95rem;
+      color: #00e5c3;
+      font-weight: 500;
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-ready {
+      background: rgba(0,229,195,0.15);
+      color: #00e5c3;
+      border: 1px solid rgba(0,229,195,0.3);
+    }
+    .badge-soon {
+      background: rgba(255,255,255,0.06);
+      color: #475569;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    footer {
+      margin-top: 48px;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo">clay.</div>
+  <h1>Personalized Landing Pages</h1>
+
+  <div class="grid">
+
+    <a href="retool-sarah-mitchell.html" class="card">
+      <span class="card-badge badge-ready">Live</span>
+      <div class="card-company">Retool</div>
+      <div class="card-name">Sarah Mitchell</div>
+      <div class="card-title">VP of Revenue Operations</div>
+    </a>
+
+    <div class="card disabled">
+      <span class="card-badge badge-soon">Coming soon</span>
+      <div class="card-company">Linear</div>
+      <div class="card-name">Marcus Chen</div>
+      <div class="card-title">Head of Growth</div>
+    </div>
+
+    <div class="card disabled">
+      <span class="card-badge badge-soon">Coming soon</span>
+      <div class="card-company">Loom</div>
+      <div class="card-name">Emily Rodriguez</div>
+      <div class="card-title">Director of Sales Development</div>
+    </div>
+
+    <div class="card disabled">
+      <span class="card-badge badge-soon">Coming soon</span>
+      <div class="card-company">Webflow</div>
+      <div class="card-name">James Okonkwo</div>
+      <div class="card-title">GTM Engineer</div>
+    </div>
+
+    <div class="card disabled">
+      <span class="card-badge badge-soon">Coming soon</span>
+      <div class="card-company">Airtable</div>
+      <div class="card-name">Rachel Goldstein</div>
+      <div class="card-title">VP of Sales</div>
+    </div>
+
+  </div>
+
+  <footer>Clay.com · For internal use only</footer>
+
+</body>
+</html>
